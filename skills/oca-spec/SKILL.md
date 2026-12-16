@@ -67,6 +67,11 @@ Write to a file `spec_<task-name>.md`:
   missing in `Chain:`.
 - **STATUS: PENDING VALIDATION** (last line, mandatory)
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+
 ## Prohibitions
 
 - Never set the status to "VALIDATED" — only the human validator validates, after the

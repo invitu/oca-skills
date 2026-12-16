@@ -56,6 +56,12 @@ File(s) concerned: <precise path>
 A single deviation is enough to not pass as "COMPLIANT", even if the rest is
 fine — do not average.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+A finding with several possible fixes names them in words and recommends one.
+
 ## Prohibitions
 
 - Never write code, even to illustrate a fix.

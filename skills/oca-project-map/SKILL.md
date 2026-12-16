@@ -99,6 +99,11 @@ under "Changes".
 - TO CONFIRM.
 - `STATUS: PENDING VALIDATION` (last line, mandatory).
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+
 ## Prohibitions
 
 - Never modify `docs/map.md`, a module or a source document.

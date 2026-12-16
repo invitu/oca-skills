@@ -31,6 +31,30 @@ numbered across the document), written twice, one after the other:
 parts only, except `oca-spec-controller`, which also checks that both parts
 say the same thing. The status stays one per document.
 
+## Choices
+
+A role never stops at the first solution that works. When it has to choose
+how to do something, it compares at least two real approaches, read from the
+code or an official source, and retains the best with its reasons. The depth
+follows the stakes:
+
+- Nothing to choose (a rule of `oca-guidelines`, a single reasonable path): no
+  alternative is invented.
+- The choice is internal to the role and reversible (a hook, a method to
+  override, where to fix, how to test): one line in its output file,
+  `Choice: <retained>; considered: <other> (<why set aside>)`.
+- The choice matters to the human (behavior, rights, data, dependencies,
+  maintenance, migration cost): a validation point with two or three options.
+  `Human:` gives for each what it brings, what it costs and its risk, then the
+  recommendation and why. `Option chosen:` stays empty until the human fills
+  it, and the next roles implement that option only.
+
+An option is there only if it could really be chosen, never to make another
+one look better. What cannot be verified is `TO CONFIRM`.
+`oca-spec-controller` checks that an obvious alternative is not missing and
+that the recommendation follows from the arguments. A finding with several
+possible fixes names them in words and recommends one.
+
 ## Human-only actions
 
 Posting on GitHub (comments, reviews), pushing, opening or merging a pull

@@ -64,6 +64,11 @@ Never create an image that imitates the interface.
 The fragments written, the images added with their size, and the lines left
 as `TO CONFIRM`. Do not run the reviewer yourself.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+
 ## Prohibitions
 
 - Never edit `README.rst`, `index.html`, `HISTORY` by hand, or code.

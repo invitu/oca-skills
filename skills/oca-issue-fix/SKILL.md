@@ -80,6 +80,11 @@ When other contributors have commented on the proposal, run the skill again
 on the same task: read the new comments, then update the three files and
 state what changed.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+
 ## Prohibitions
 
 - Never write code, even to illustrate the fix.

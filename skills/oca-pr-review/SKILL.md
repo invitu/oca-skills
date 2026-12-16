@@ -96,6 +96,12 @@ Write `pr_review_<task-name>.md`, in English, with:
 - **Guidelines read**: the files or sections opened.
 - **TO CONFIRM**: everything that could not be verified by reading.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+A finding with several possible fixes names them in words and recommends one.
+
 ## Prohibitions
 
 - Never modify, push to, comment on or merge the PR.

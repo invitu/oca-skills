@@ -79,6 +79,12 @@ any deviation from the architecture (with justification). Do not invoke
 `oca-validator` or `oca-tests` yourself — chaining is up to the supervisor
 (the human validator, or the orchestration).
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+The record is a comment of phase 1 at the place of the choice.
+
 ## Prohibitions
 
 - Never code without a validated spec AND architecture.

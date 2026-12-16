@@ -71,6 +71,11 @@ Write to `architecture_<task-name>.md`:
   modules, and not others
 - **STATUS: PENDING VALIDATION** (last line, mandatory)
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+
 ## Prohibitions
 
 - Never write code or propose pseudo-code.

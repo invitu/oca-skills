@@ -67,6 +67,12 @@ In both cases, never change the spec's own "STATUS" (`PENDING VALIDATION`
 stays unchanged until the human validator validates) — this skill adds its own verdict
 alongside, it does not replace the human validator.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+A finding with several possible fixes names them in words and recommends one.
+
 ## Prohibitions
 
 - Never write code.

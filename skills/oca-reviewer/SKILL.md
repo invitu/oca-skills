@@ -73,6 +73,12 @@ reason to clean up yourself.
 - `REJECTED: <precise reason, file + line>` otherwise — a single violation
   is enough to reject, even if the rest is correct.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+A finding with several possible fixes names them in words and recommends one.
+
 ## Prohibitions
 
 - Never fix the code yourself — report, `oca-dev` fixes.

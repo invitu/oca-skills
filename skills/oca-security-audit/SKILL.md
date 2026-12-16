@@ -57,6 +57,12 @@ of the caller can add checks, never remove one.
 
 A blocking finding sends the work back to `oca-dev`.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+A finding with several possible fixes names them in words and recommends one.
+
 ## Prohibitions
 
 - Never write code, even as an example.

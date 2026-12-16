@@ -46,6 +46,11 @@ a user who must be refused.
   field, misunderstood behavior), report it as a problem for `oca-dev`,
   not as a test problem to work around.
 
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
+
 ## Prohibitions
 
 - Never write a test for a use case absent from the spec.
