@@ -59,7 +59,8 @@ Write to a file `spec_<task-name>.md`:
 - **Security**: who may read, create, change and delete; what is exposed to
   portal, public or API; sensitive data; multi-company behavior. One
   validation point each (`Human:` / `Chain:`). A point with a testable
-  behavior is also a use case.
+  behavior is also a use case. A new reusable security mechanism (group,
+  authorization model, validation gate, shared helper) is declared as such.
 - **TO CONFIRM points**: anything that needs a business decision from the human validator,
   or a technical point that cannot be verified without access to unavailable
   code. One validation point each: the decision asked in `Human:`, what is

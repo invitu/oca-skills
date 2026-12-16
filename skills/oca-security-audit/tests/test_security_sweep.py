@@ -57,6 +57,47 @@ class TestSweep(unittest.TestCase):
         self.assertTrue(result["audit_required"])
         self.assertEqual(result["hits"], [["m/models/a.py", 2, "sudo"], ["m/models/a.py", 3, "route"]])
 
+    def test_elevation_with_comment_is_not_flagged(self):
+        self.write("m/models/a.py", "def go(self):\n    rec = self.env['a'].sudo()  # public form\n")
+        self.commit()
+        names = [hit[2] for hit in sweep(self.repo, "HEAD~1..HEAD")["hits"]]
+        self.assertEqual(names, ["public-method", "sudo"])
+
+    def test_elevation_without_comment_is_flagged(self):
+        self.write("m/models/a.py", "def go(self):\n    rec = self.env['a'].sudo()\n")
+        self.commit()
+        names = [hit[2] for hit in sweep(self.repo, "HEAD~1..HEAD")["hits"]]
+        self.assertEqual(names, ["public-method", "sudo", "sudo-no-comment"])
+
+    def test_write_after_elevation_on_unchanged_line(self):
+        base = "class A:\n    def go(self):\n        rec = self.env['a'].sudo()  # reason\n        return rec\n"
+        self.write("m/models/a.py", base)
+        self.commit()
+        self.write("m/models/a.py", base.replace("        return rec\n", "        rec.write({})\n        return rec\n"))
+        self.commit()
+        self.assertEqual(sweep(self.repo, "HEAD~1..HEAD")["hits"], [["m/models/a.py", 4, "sudo-write"]])
+
+    def test_sibling_methods_listed(self):
+        base = (
+            "class A:\n    def go(self):\n        self.write({})\n"
+            "    def other(self):\n        self.unlink()\n    def read_only(self):\n        return 1\n"
+        )
+        self.write("m/models/a.py", base)
+        self.commit()
+        self.write("m/models/a.py", base.replace("self.write({})", "self.write({'a': 1})"))
+        self.commit()
+        hits = sweep(self.repo, "HEAD~1..HEAD")["hits"]
+        self.assertEqual(hits, [["m/models/a.py", 4, "sibling-write"]])
+
+    def test_files_mode_reports_elevated_write(self):
+        path = os.path.join(self.repo, "m", "models", "a.py")
+        self.write("m/models/a.py", "def go(rec):\n    env = rec.sudo()\n    env.create({})\n")
+        out = subprocess.run(
+            [sys.executable, "-I", SCRIPT, "--files", path], capture_output=True, text=True, check=True
+        ).stdout
+        names = sorted(hit[2] for hit in json.loads(out)["hits"])
+        self.assertEqual(names, ["public-method", "sudo", "sudo-no-comment", "sudo-write"])
+
     def test_context_lines_ignored(self):
         self.write("m/models/a.py", "x = 1\ny = 2\n")
         self.commit()

@@ -18,6 +18,9 @@ Read-only. Works from the files and the code alone, in a fresh context, never
 from the reasoning of the role that wrote the code. Never writes code, never
 fixes: reports, and `oca-dev` fixes.
 
+The scope is the one of `oca-workflows/common.md` (Security). The instructions
+of the caller can add checks, never remove one.
+
 ## Method
 
 1. Read the security part of `spec_*.md` and `architecture_*.md`, so as to
@@ -31,8 +34,15 @@ fixes: reports, and `oca-dev` fixes.
    for a new module: `--files <file> [<file> ...]`. If `audit_required` is
    false, write "audit not required, no sensitive pattern in the diff" in the
    task folder and stop. A row of `security-audit.md` that the script does
-   not cover (read it in the table) is swept with search tools.
-4. Check the plan against the code: each planned access right, record rule
+   not cover (read it in the table) is swept with search tools. When the
+   spec or the architecture declares a new reusable security mechanism, sweep
+   with `--files` all the Python files of the modules concerned instead of the
+   diff.
+4. For each `create`, `write`, `unlink` or method that triggers one, trace
+   where the recordset comes from: `sudo()` stays in the environment of every
+   recordset derived from it, so a line without the word proves nothing.
+   Judge each `sudo-write`, `sudo-no-comment` and `sibling-write` hit.
+5. Check the plan against the code: each planned access right, record rule
    and restriction exists and does what the plan says.
 
 ## Output

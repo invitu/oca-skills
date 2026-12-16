@@ -62,7 +62,8 @@ Write to `architecture_<task-name>.md`:
     - Rule packs
     - Dependencies (`depends`)
     - Responsibility: one or two sentences
-    - Security: groups, access rights, record rules, exposed routes
+    - Security: groups, access rights, record rules, exposed routes; a new
+      reusable security mechanism is declared as such
   - License chosen: left empty, filled by the human validator
 - **Existing OCA modules reused**: list with justification (why not
   reinvent)

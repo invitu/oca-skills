@@ -6,8 +6,19 @@ Usage:
   security_sweep.py --files <file> [<file> ...]
 
 Output (compact JSON): {"audit_required": bool, "hits": [[file, line, pattern]]}
+
+Besides the textual patterns, Python files are parsed to report, in the
+functions touched by the diff (all functions with --files):
+  sudo-write       a create/write/unlink call after an elevation
+                   (sudo, with_user(SUPERUSER_ID)) in the same function
+  sudo-no-comment  an elevation with no comment on its line or the line above
+  sibling-write    another method of the same class that writes, when a
+                   touched method writes or elevates (at most SIBLING_CAP)
+With --range, files are read in the working tree: check out the end of the
+range first.
 """
 import argparse
+import ast
 import json
 import os
 import re
@@ -34,6 +45,8 @@ PATTERNS = (
     ("dependency", r"external_dependencies"),
 )
 COMPILED = tuple((name, re.compile(rx, re.I if name == "secret-literal" else 0)) for name, rx in PATTERNS)
+WRITE_CALLS = {"create", "write", "unlink", "copy", "message_post", "activity_schedule"}
+SIBLING_CAP = 20
 EXTENSIONS = (".py", ".xml", ".js", ".csv")
 SKIP = ("/i18n/", "/static/description/", "/readme/")
 
@@ -53,6 +66,71 @@ def scan_line(path, number, text, hits):
             hits.append([path, number, name])
 
 
+def call_name(node):
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        return node.func.attr
+    return None
+
+
+def elevates(node):
+    name = call_name(node)
+    arg = node.args[0] if isinstance(node, ast.Call) and node.args else None
+    if name == "sudo":
+        return not (isinstance(arg, ast.Constant) and arg.value is False)
+    if name == "with_user":
+        return (isinstance(arg, ast.Name) and arg.id == "SUPERUSER_ID") or (
+            isinstance(arg, ast.Constant) and arg.value == 1
+        )
+    return False
+
+
+def methods(tree):
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef):
+            for item in node.body:
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    yield node, item
+    for item in tree.body:
+        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            yield None, item
+
+
+def commented(lines, number):
+    return "#" in lines[number - 1] or (
+        number >= 2 and lines[number - 2].lstrip().startswith("#")
+    )
+
+
+def python_hits(path, source, touched, hits):
+    """touched: set of added line numbers, or None for every line."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return
+    lines = source.splitlines()
+    untouched = []
+    origins = set()
+    for cls, fn in methods(tree):
+        calls = [n for n in ast.walk(fn) if isinstance(n, ast.Call)]
+        elevations = sorted(n.lineno for n in calls if elevates(n))
+        writes = sorted(n.lineno for n in calls if call_name(n) in WRITE_CALLS)
+        if touched is not None and not any(fn.lineno <= n <= fn.end_lineno for n in touched):
+            if cls is not None and writes:
+                untouched.append((cls, fn.lineno))
+            continue
+        for number in writes:
+            if any(e <= number for e in elevations):
+                hits.append([path, number, "sudo-write"])
+        for number in elevations:
+            if (touched is None or number in touched) and not commented(lines, number):
+                hits.append([path, number, "sudo-no-comment"])
+        if touched is not None and cls is not None and (writes or elevations):
+            origins.add(id(cls))
+    siblings = sorted({number for cls, number in untouched if id(cls) in origins})
+    for number in siblings[:SIBLING_CAP]:
+        hits.append([path, number, "sibling-write"])
+
+
 def from_diff(repo, rng):
     out = subprocess.run(
         ["git", "-C", repo, "diff", "-U0", "--no-color", rng],
@@ -60,6 +138,7 @@ def from_diff(repo, rng):
     ).stdout
     hits, path, number = [], None, 0
     flagged = set()
+    added = {}
     for line in out.splitlines():
         if line.startswith("diff --git "):
             path = line.rsplit(" b/", 1)[-1]
@@ -72,6 +151,12 @@ def from_diff(repo, rng):
             number += 1
             if path and scannable(path):
                 scan_line(path, number, line[1:], hits)
+                added.setdefault(path, set()).add(number)
+    for path, touched in added.items():
+        full = os.path.join(repo, path)
+        if path.endswith(".py") and os.path.isfile(full):
+            with open(full, errors="replace") as handle:
+                python_hits(path, handle.read(), touched, hits)
     return hits
 
 
@@ -83,8 +168,11 @@ def from_files(files):
         if not scannable(path) or not os.path.isfile(path):
             continue
         with open(path, errors="replace") as handle:
-            for number, text in enumerate(handle, 1):
-                scan_line(path, number, text.rstrip("\n"), hits)
+            source = handle.read()
+        for number, text in enumerate(source.splitlines(), 1):
+            scan_line(path, number, text, hits)
+        if path.endswith(".py"):
+            python_hits(path, source, None, hits)
     return hits
 
 
