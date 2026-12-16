@@ -15,6 +15,22 @@ Only the human validator changes it to `STATUS: VALIDATED`. A role never
 validates its own output, and a step that requires a validated input stops
 if it is not.
 
+## Documents read by a human
+
+In a document that ends with `STATUS: PENDING VALIDATION`, each item the
+human validates is a validation point with an identifier (`A1`, `A2`...,
+numbered across the document), written twice, one after the other:
+
+- `Human:` what changes for the user, the data or the rights, and the
+  decision asked, in plain words and in the language of the request. No
+  model, field, method or file name. One to three sentences.
+- `Chain:` the same point for the roles, in English: models, fields, files,
+  sources, checks.
+
+`Chain:` never goes beyond or contradicts `Human:`. Roles read the `Chain:`
+parts only, except `oca-spec-controller`, which also checks that both parts
+say the same thing. The status stays one per document.
+
 ## Human-only actions
 
 Posting on GitHub (comments, reviews), pushing, opening or merging a pull

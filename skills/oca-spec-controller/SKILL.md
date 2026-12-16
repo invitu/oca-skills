@@ -33,7 +33,11 @@ blind spots.
 3. Check that every technical statement in the spec is tied to a listed
    source — a statement without a matching source is a reason to send back,
    even if it looks plausible.
-4. Do not aim for exhaustive perfection: focus on the edge cases that would
+4. Check that each validation point has a `Human:` and a `Chain:` part that
+   say the same thing. A `Chain:` that adds a behavior or a right absent from
+   `Human:`, or a `Human:` that cannot be validated in plain words, is a
+   reason to send back.
+5. Do not aim for exhaustive perfection: focus on the edge cases that would
    have a real impact (data loss, silently wrong behavior, security hole — see
    `oca-guidelines/guidelines/security.md`)
    rather than cosmetic variations.

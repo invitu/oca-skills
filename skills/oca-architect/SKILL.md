@@ -52,16 +52,18 @@ not validated.
 
 Write to `architecture_<task-name>.md`:
 
-- **Modules of the split**, one block per module:
-  - Module name (`oca-guidelines/guidelines/naming.md`)
-  - Target repository (OCA/<repo>)
-  - Rule packs
-  - License options (new module): the possible licenses, the recommended
-    one and why
+- **Modules of the split**, one block and one validation point per module
+  (see `oca-workflows/common.md`):
+  - `Human:` what this module does, and for a new module the possible
+    licenses, the recommended one and why
+  - `Chain:`
+    - Module name (`oca-guidelines/guidelines/naming.md`)
+    - Target repository (OCA/<repo>)
+    - Rule packs
+    - Dependencies (`depends`)
+    - Responsibility: one or two sentences
+    - Security: groups, access rights, record rules, exposed routes
   - License chosen: left empty, filled by the human validator
-  - Dependencies (`depends`)
-  - Responsibility: what this module does, in one or two sentences
-  - Security: groups, access rights, record rules, exposed routes
 - **Existing OCA modules reused**: list with justification (why not
   reinvent)
 - **Justification of the split**: why these precise boundaries between

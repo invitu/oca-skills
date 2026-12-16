@@ -51,16 +51,19 @@ Write to a file `spec_<task-name>.md`:
   line — no generalities
 - **Models and fields impacted**: only those verified in the source code
   consulted
-- **Use cases identified**: concrete, numbered scenarios the feature must
-  cover
+- **Use cases identified**: concrete scenarios the feature must cover, one
+  validation point each (`Human:` / `Chain:`, see `oca-workflows/common.md`)
 - **File-by-file plan**: what will be created/modified, and the type of
-  change (new file, inheritance, method override...)
+  change (new file, inheritance, method override...), with the points it
+  implements
 - **Security**: who may read, create, change and delete; what is exposed to
-  portal, public or API; sensitive data; multi-company behavior. A point
-  with a testable behavior is also a use case.
+  portal, public or API; sensitive data; multi-company behavior. One
+  validation point each (`Human:` / `Chain:`). A point with a testable
+  behavior is also a use case.
 - **TO CONFIRM points**: anything that needs a business decision from the human validator,
   or a technical point that cannot be verified without access to unavailable
-  code
+  code. One validation point each: the decision asked in `Human:`, what is
+  missing in `Chain:`.
 - **STATUS: PENDING VALIDATION** (last line, mandatory)
 
 ## Prohibitions
