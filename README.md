@@ -43,7 +43,7 @@ A task can change workflow as it evolves: a pull request review can lead to an e
 - **Economy.** Every token costs energy. Roles read only what the task needs, prefer deterministic tools (`grep`, `pre-commit`, scripts) to reasoning, run the narrowest checks, and write short outputs (`oca-guidelines/guidelines/efficiency.md`).
 - **Security by design.** Security is planned in the spec and the architecture, implemented by default, and checked by the validator and the tests. An independent audit (`oca-security-audit`) comes later and never replaces it.
 - **OCA rules first.** The OCA guidelines, the `.pylintrc` and the pre-commit configuration of the target repository prevail. Odoo's own guidelines and skills complete them where OCA is silent. A rule pack added after `oca-guidelines` can add or override rules, and the last pack wins.
-- **Official sources.** Each guideline summarizes official documents, named in its `Source:` line and registered with a fingerprint in `oca-guidelines/sources.json`. A script detects when a source changed, and a broken source is reported by an issue that a human confirms.
+- **Official sources.** Each guideline of `oca-guidelines` summarizes official documents, named in its `Source:` line and registered with a fingerprint in `oca-guidelines/sources.json`. A script detects when a source changed, and a broken source is reported by an issue that a human confirms.
 - **Real code, never assumptions.** A model, field, method or API is read in the real source before it is used. What cannot be verified is marked `TO CONFIRM`.
 - **Compare before choosing.** A role does not stop at the first solution that works: it compares real alternatives, and when the choice matters to the human, it presents the options with a recommendation and the human chooses.
 - **Humans decide.** Each point a human validates is written twice in the same file: in plain words for the human, in technical terms for the roles. A human validates the status of each file, chooses the license among the options the agents list, and posts, pushes and merges. Judging roles are independent of the roles that wrote what they judge. The OCA AI policy applies: `Assisted-by:` trailer, no unsupervised agent.
@@ -61,7 +61,7 @@ The scripts need Python 3. `check_sources.py` needs network access to `raw.githu
 - `skills/oca-guidelines/sources.json`: set `issues_repo` to the repository where broken sources are reported.
 - `OCA_SKILLS_CACHE`: folder of the source-check cache and of the log of broken sources (default `~/.cache/oca-skills`).
 - `check_sources.py --max-age`: how long a verified source is not downloaded again (default 7 days).
-- Rule packs: list the packs that apply to a module, after `oca-guidelines`, in `architecture_<task>.md`. `oca-review-lessons` is a pack of what OCA reviewers repeatedly ask to change; list it for any change meant for an OCA repository.
+- Rule packs: list the packs that apply to a module, after `oca-guidelines`, in `architecture_<task>.md`. `oca-review-lessons` is a pack of what OCA reviewers repeatedly ask to change; its rules come from review practice, not from an official document. List it for any change meant for an OCA repository.
 
 ## Usage
 
