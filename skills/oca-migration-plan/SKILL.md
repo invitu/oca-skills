@@ -94,18 +94,28 @@ request, with the URL) and no spec.
 - **Dependencies**: each `depends` entry, present or missing, with the evidence
 - **Sources consulted**: files and URLs actually read, one per line
 - **Models and fields impacted**: only those seen in the source
-- **Use cases identified**
-- **File-by-file plan**: file, change, and the guide or analysis line that requires it
-- **Security**: unchanged, or the access change the guide requires, with the file
+- **Use cases identified**: one validation point each (`Human:` / `Chain:`,
+  see `oca-workflows/common.md`)
+- **File-by-file plan**: file, change, the guide or analysis line that
+  requires it, and the points it implements
+- **Security**: unchanged, or the access change the guide requires, with the
+  file. One validation point each (`Human:` / `Chain:`)
 - **Announcement**: at most two sentences the human may post on the migration issue
-- **TO CONFIRM**
+- **TO CONFIRM**: one validation point each, the decision asked in `Human:`
 - **STATUS: PENDING VALIDATION**
 
 `architecture_<task-name>.md`, the sections of `oca-architect`, one existing
-module: name, `OCA/<repo>`, rule pack `oca-guidelines`, current license
-(not a new choice), dependencies, `Blocked until:` or `Blocked until: none`,
-and the port method by the guide section title. **STATUS: PENDING VALIDATION**
-on the last line. The file-by-file plan stays in the spec.
+module as one validation point. `Human:` what the migration does to the module
+and what the human is asked to confirm. `Chain:` name, `OCA/<repo>`, rule pack
+`oca-guidelines`, current license (not a new choice), dependencies,
+`Blocked until:` or `Blocked until: none`, and the port method by the guide
+section title. **STATUS: PENDING VALIDATION** on the last line. The
+file-by-file plan stays in the spec.
+
+## Choices
+
+Compare real alternatives before choosing, and record the choice, as in
+`oca-workflows/common.md` (Choices).
 
 ## Prohibitions
 
